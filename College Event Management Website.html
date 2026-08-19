@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect - College Event Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --dark: #111827;
+    --light: #f5f7fb;
+    --white: #ffffff;
+    --text: #1f2937;
+    --gray: #6b7280;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+body {
+    background: var(--light);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* DARK MODE */
+body.dark {
+    --light: #111827;
+    --white: #1f2937;
+    --text: #f9fafb;
+    --gray: #d1d5db;
+}
+
+/* NAVBAR */
+nav {
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+.btn-light {
+    background: white;
+    color: var(--primary);
+}
+
+/* HERO */
+.hero {
+    min-height: 450px;
+    background:
+        linear-gradient(rgba(30, 27, 75, .75), rgba(79, 70, 229, .75)),
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1")
+        center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.stat-card h3 {
+    font-size: 35px;
+    color: var(--primary);
+}
+
+/* SEARCH */
+.search-area {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-area input,
+.search-area select {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* EVENTS */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+}
+
+.event-img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.event-content {
+    padding: 20px;
+}
+
+.event-content h3 {
+    margin-bottom: 10px;
+}
+
+.event-content p {
+    color: var(--gray);
+    margin: 8px 0;
+}
+
+.event-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.favorite {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.countdown {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 400px;
+    max-width: 90%;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: none;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 25px;
+}
+
+.sidebar {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    height: fit-content;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 5px 0;
+    text-align: left;
+    background: transparent;
+    color: var(--text);
+}
+
+.sidebar button:hover {
+    background: var(--light);
+}
+
+.dashboard-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+/* NOTIFICATION */
+.notification {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--success);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: none;
+    z-index: 3000;
+}
+
+/* FOOTER */
+footer {
+    background: #111827;
+    color: white;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav ul {
+        display: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .event-grid,
+    .stats,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🎓 CampusConnect</div>
+
+    <ul>
+        <li><a onclick="scrollToSection('home')">Home</a></li>
+        <li><a onclick="scrollToSection('events')">Events</a></li>
+        <li><a onclick="scrollToSection('dashboard')">Dashboard</a></li>
+        <li><a onclick="openAdmin()">Admin</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+        <button class="btn-light" onclick="toggleDarkMode()">🌙</button>
+        <button class="btn-light" id="loginBtn" onclick="openLogin()">Login</button>
+        <button class="btn-danger" id="logoutBtn" onclick="logout()" style="display:none">
+            Logout
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>College Event Management</h1>
+        <p>Discover, register and manage all your college events in one place.</p>
+
+        <button class="btn-light" onclick="scrollToSection('events')">
+            Explore Events
+        </button>
+
+        <button class="btn-primary" onclick="openRegister()">
+            Create Account
+        </button>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section>
+    <div class="section-title">
+        <h2>Campus Statistics</h2>
+        <p>Our college event platform at a glance</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="eventCount">0</h3>
+            <p>Total Events</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="studentCount">0</h3>
+            <p>Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="registrationCount">0</h3>
+            <p>Registrations</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>12</h3>
+            <p>Clubs</p>
+        </div>
+    </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+
+    <div class="section-title">
+        <h2>Upcoming Events</h2>
+        <p>Find events that match your interests</p>
+    </div>
+
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔎 Search events..."
+            onkeyup="filterEvents()"
+        >
+
+        <select id="categoryFilter" onchange="filterEvents()">
+            <option value="all">All Categories</option>
+            <option value="Technical">Technical</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+            <option value="Workshop">Workshop</option>
+        </select>
+
+    </div>
+
+    <div class="event-grid" id="eventGrid"></div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard">
+
+    <div class="section-title">
+        <h2>Student Dashboard</h2>
+        <p>Manage your event registrations</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="sidebar">
+
+            <button onclick="showDashboard('overview')">
+                📊 Overview
+            </button>
+
+            <button onclick="showDashboard('registrations')">
+                🎟️ My Registrations
+            </button>
+
+            <button onclick="showDashboard('favorites')">
+                ❤️ Favorites
+            </button>
+
+            <button onclick="exportCSV()">
+                📥 Export Data
+            </button>
+
+        </div>
+
+        <div class="dashboard-content" id="dashboardContent">
+            <h2>Welcome to your dashboard</h2>
+            <br>
+            <p>Login to manage your event registrations.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+
+        <h2>🔐 Student Login</h2>
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Email"
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+        >
+
+        <button class="btn-primary" onclick="login()" style="width:100%">
+            Login
+        </button>
+
+        <p style="margin-top:15px;text-align:center">
+            Don't have an account?
+            <a href="#" onclick="switchToRegister()">Register</a>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('registerModal')">&times;</span>
+
+        <h2>📝 Create Account</h2>
+
+        <input
+            type="text"
+            id="regName"
+            placeholder="Full Name"
+        >
+
+        <input
+            type="email"
+            id="regEmail"
+            placeholder="Email"
+        >
+
+        <input
+            type="password"
+            id="regPassword"
+            placeholder="Password"
+        >
+
+        <input
+            type="text"
+            id="regDepartment"
+            placeholder="Department"
+        >
+
+        <button class="btn-success" onclick="register()" style="width:100%">
+            Register
+        </button>
+
+    </div>
+
+</div>
+
+<!-- EVENT REGISTRATION MODAL -->
+<div class="modal" id="eventModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('eventModal')">&times;</span>
+
+        <h2>🎟️ Register for Event</h2>
+
+        <input type="text" id="eventName" readonly>
+
+        <input
+            type="text"
+            id="participantName"
+            placeholder="Participant Name"
+        >
+
+        <input
+            type="email"
+            id="participantEmail"
+            placeholder="Email"
+        >
+
+        <input
+            type="text"
+            id="participantPhone"
+            placeholder="Phone Number"
+        >
+
+        <button class="btn-success" onclick="registerEvent()" style="width:100%">
+            Confirm Registration
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('adminModal')">&times;</span>
+
+        <h2>⚙️ Add New Event</h2>
+
+        <input
+            type="text"
+            id="newEventTitle"
+            placeholder="Event Name"
+        >
+
+        <select id="newEventCategory">
+            <option>Technical</option>
+            <option>Cultural</option>
+            <option>Sports</option>
+            <option>Workshop</option>
+        </select>
+
+        <input
+            type="date"
+            id="newEventDate"
+        >
+
+        <input
+            type="time"
+            id="newEventTime"
+        >
+
+        <input
+            type="text"
+            id="newEventVenue"
+            placeholder="Venue"
+        >
+
+        <textarea
+            id="newEventDescription"
+            placeholder="Event Description">
+        </textarea>
+
+        <button class="btn-primary" onclick="addEvent()" style="width:100%">
+            Add Event
+        </button>
+
+    </div>
+
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+    Success!
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>🎓 CampusConnect</h3>
+
+    <p style="margin-top:10px">
+        Smart College Event Management System
+    </p>
+
+    <p style="margin-top:20px">
+        © 2026 CampusConnect. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* ===============================
+   DATA
+================================ */
+
+let events = JSON.parse(localStorage.getItem("events")) || [
+
+    {
+        id: 1,
+        title: "TechFest 2026",
+        category: "Technical",
+        date: "2026-09-15",
+        time: "10:00",
+        venue: "Main Auditorium",
+        description: "Annual technical festival featuring coding competitions and innovation challenges.",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
+    },
+
+    {
+        id: 2,
+        title: "Cultural Carnival",
+        category: "Cultural",
+        date: "2026-09-20",
+        time: "17:00",
+        venue: "College Ground",
+        description: "A colorful celebration of music, dance, art and culture.",
+        image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a"
+    },
+
+    {
+        id: 3,
+        title: "Inter College Cricket",
+        category: "Sports",
+        date: "2026-09-25",
+        time: "09:00",
+        venue: "Sports Ground",
+        description: "Inter-college cricket tournament with teams from various colleges.",
+        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da"
+    },
+
+    {
+        id: 4,
+        title: "AI & Machine Learning Workshop",
+        category: "Workshop",
+        date: "2026-10-02",
+        time: "11:00",
+        venue: "Computer Lab",
+        description: "Hands-on workshop covering modern AI and machine learning technologies.",
+        image: "https://images.unsplash.com/photo-1555255707-c07966088b7b"
+    }
+
+];
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let registrations =
+    JSON.parse(localStorage.getItem("registrations")) || [];
+
+let favorites =
+    JSON.parse(localStorage.getItem("favorites")) || [];
+
+let currentUser =
+    JSON.parse(localStorage.getItem("currentUser")) || null;
+
+let selectedEvent = null;
+
+
+/* ===============================
+   INITIALIZE
+================================ */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    renderEvents();
+    updateStats();
+    updateLoginUI();
+
+    if(currentUser) {
+        document.getElementById("dashboard").style.display = "block";
+    }
+
+});
+
+
+/* ===============================
+   RENDER EVENTS
+================================ */
+
+function renderEvents(list = events) {
+
+    const grid = document.getElementById("eventGrid");
+
+    grid.innerHTML = "";
+
+    if(list.length === 0) {
+
+        grid.innerHTML = `
+            <p style="grid-column:1/-1;text-align:center">
+                No events found.
+            </p>
+        `;
+
+        return;
+    }
+
+    list.forEach(event => {
+
+        const isFavorite = favorites.includes(event.id);
+
+        const card = document.createElement("div");
+
+        card.className = "event-card";
+
+        card.innerHTML = `
+
+            <img
+                class="event-img"
+                src="${event.image || 'https://images.unsplash.com/photo-1505236858219-8359eb29e329'}"
+                alt="${event.title}"
+            >
+
+            <div class="event-content">
+
+                <small style="color:#6366f1;font-weight:bold">
+                    ${event.category}
+                </small>
+
+                <h3>${event.title}</h3>
+
+                <p>📅 ${event.date}</p>
+
+                <p>⏰ ${event.time}</p>
+
+                <p>📍 ${event.venue}</p>
+
+                <p>${event.description}</p>
+
+                <p class="countdown"
+                   id="countdown-${event.id}">
+                   Loading countdown...
+                </p>
+
+                <div class="event-actions">
+
+                    <button
+                        class="favorite"
+                        onclick="toggleFavorite(${event.id})">
+                        ${isFavorite ? "❤️" : "🤍"}
+                    </button>
+
+                    <button
+                        class="btn-primary"
+                        onclick="openEventRegistration(${event.id})">
+                        Register
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+
+        startCountdown(event);
+
+    });
+
+}
+
+
+/* ===============================
+   SEARCH & FILTER
+================================ */
+
+function filterEvents() {
+
+    const search =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter")
+        .value;
+
+    const filtered = events.filter(event => {
+
+        const matchesSearch =
+            event.title.toLowerCase().includes(search) ||
+            event.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "all" ||
+            event.category === category;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    renderEvents(filtered);
+
+}
+
+
+/* ===============================
+   LOGIN
+================================ */
+
+function login() {
+
+    const email =
+        document.getElementById("loginEmail").value;
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    if(!email || !password) {
+
+        showNotification("Please enter email and password.");
+
+        return;
+    }
+
+    const user = users.find(
+        u => u.email === email &&
+             u.password === password
+    );
+
+    if(!user) {
+
+        showNotification("Invalid login details.");
+
+        return;
+    }
+
+    currentUser = user;
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(user)
+    );
+
+    closeModal("loginModal");
+
+    updateLoginUI();
+
+    document.getElementById("dashboard").style.display = "block";
+
+    showNotification("Login successful!");
+
+    showDashboard("overview");
+
+}
+
+
+/* ===============================
+   REGISTER ACCOUNT
+================================ */
+
+function register() {
+
+    const name =
+        document.getElementById("regName").value;
+
+    const email =
+        document.getElementById("regEmail").value;
+
+    const password =
+        document.getElementById("regPassword").value;
+
+    const department =
+        document.getElementById("regDepartment").value;
+
+    if(!name || !email || !password) {
+
+        showNotification("Please fill all required fields.");
+
+        return;
+    }
+
+    if(users.some(u => u.email === email)) {
+
+        showNotification("Email already registered.");
+
+        return;
+    }
+
+    const user = {
+        id: Date.now(),
+        name,
+        email,
+        password,
+        department
+    };
+
+    users.push(user);
+
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
+
+    currentUser = user;
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(user)
+    );
+
+    closeModal("registerModal");
+
+    updateLoginUI();
+
+    document.getElementById("dashboard").style.display = "block";
+
+    showNotification("Account created successfully!");
+
+    showDashboard("overview");
+
+}
+
+
+/* ===============================
+   LOGOUT
+================================ */
+
+function logout() {
+
+    currentUser = null;
+
+    localStorage.removeItem("currentUser");
+
+    updateLoginUI();
+
+    document.getElementById("dashboard").style.display = "none";
+
+    showNotification("Logged out successfully.");
+
+}
+
+
+/* ===============================
+   LOGIN UI
+================================ */
+
+function updateLoginUI() {
+
+    const loginBtn =
+        document.getElementById("loginBtn");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+    if(currentUser) {
+
+        loginBtn.style.display = "none";
+
+        logoutBtn.style.display = "inline-block";
+
+    } else {
+
+        loginBtn.style.display = "inline-block";
+
+        logoutBtn.style.display = "none";
+
+    }
+
+}
+
+
+/* ===============================
+   EVENT REGISTRATION
+================================ */
+
+function openEventRegistration(id) {
+
+    if(!currentUser) {
+
+        showNotification("Please login first.");
+
+        openLogin();
+
+        return;
+    }
+
+    selectedEvent =
+        events.find(event => event.id === id);
+
+    document.getElementById("eventName").value =
+        selectedEvent.title;
+
+    document.getElementById("participantName").value =
+        currentUser.name;
+
+    document.getElementById("participantEmail").value =
+        currentUser.email;
+
+    document.getElementById("eventModal").style.display =
+        "flex";
+
+}
+
+
+function registerEvent() {
+
+    const phone =
+        document.getElementById("participantPhone").value;
+
+    if(!phone) {
+
+        showNotification("Please enter phone number.");
+
+        return;
+    }
+
+    const alreadyRegistered =
+        registrations.some(
+            r =>
+            r.eventId === selectedEvent.id &&
+            r.userId === currentUser.id
+        );
+
+    if(alreadyRegistered) {
+
+        showNotification(
+            "You are already registered for this event."
+        );
+
+        return;
+    }
+
+    registrations.push({
+
+        id: Date.now(),
+
+        eventId: selectedEvent.id,
+
+        eventName: selectedEvent.title,
+
+        userId: currentUser.id,
+
+        userName: currentUser.name,
+
+        email: currentUser.email,
+
+        phone: phone,
+
+        date: new Date().toLocaleString()
+
+    });
+
+    localStorage.setItem(
+        "registrations",
+        JSON.stringify(registrations)
+    );
+
+    closeModal("eventModal");
+
+    updateStats();
+
+    showNotification(
+        "Event registration successful!"
+    );
+
+}
+
+
+/* ===============================
+   FAVORITES
+================================ */
+
+function toggleFavorite(id) {
+
+    if(favorites.includes(id)) {
+
+        favorites =
+            favorites.filter(x => x !== id);
+
+        showNotification(
+            "Removed from favorites."
+        );
+
+    } else {
+
+        favorites.push(id);
+
+        showNotification(
+            "Added to favorites ❤️"
+        );
+
+    }
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderEvents();
+
+}
+
+
+/* ===============================
+   DASHBOARD
+================================ */
+
+function showDashboard(type) {
+
+    if(!currentUser) {
+
+        showNotification("Please login first.");
+
+        openLogin();
+
+        return;
+    }
+
+    const content =
+        document.getElementById("dashboardContent");
+
+    if(type === "overview") {
+
+        const myRegistrations =
+            registrations.filter(
+                r => r.userId === currentUser.id
+            );
+
+        content.innerHTML = `
+
+            <h2>Welcome, ${currentUser.name}! 👋</h2>
+
+            <br>
+
+            <p><b>Email:</b> ${currentUser.email}</p>
+
+            <p><b>Department:</b>
+               ${currentUser.department || "Not specified"}
+            </p>
+
+            <br>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>${myRegistrations.length}</h3>
+                    <p>My Registrations</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>${favorites.length}</h3>
+                    <p>Favorites</p>
+                </div>
+
+            </div>
+        `;
+
+    }
+
+
+    if(type === "registrations") {
+
+        const myRegistrations =
+            registrations.filter(
+                r => r.userId === currentUser.id
+            );
+
+        content.innerHTML = `
+
+            <h2>🎟️ My Registrations</h2>
+
+            <br>
+
+            ${
+                myRegistrations.length === 0
+                ?
+                "<p>You haven't registered for any events.</p>"
+                :
+                `
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Date</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${myRegistrations.map(r => `
+
+                            <tr>
+                                <td>${r.eventName}</td>
+                                <td>${r.date}</td>
+                                <td>${r.email}</td>
+                            </tr>
+
+                        `).join("")}
+
+                    </tbody>
+
+                </table>
+                `
+            }
+
+        `;
+
+    }
+
+
+    if(type === "favorites") {
+
+        const favoriteEvents =
+            events.filter(
+                event => favorites.includes(event.id)
+            );
+
+        content.innerHTML = `
+
+            <h2>❤️ Favorite Events</h2>
+
+            <br>
+
+            ${
+                favoriteEvents.length === 0
+                ?
+                "<p>No favorite events yet.</p>"
+                :
+                favoriteEvents.map(event => `
+
+                    <div style="
+                        padding:15px;
+                        border-bottom:1px solid #ddd;
+                    ">
+
+                        <b>${event.title}</b>
+
+                        <p>
+                            ${event.date} |
+                            ${event.venue}
+                        </p>
+
+                    </div>
+
+                `).join("")
+            }
+
+        `;
+
+    }
+
+}
+
+
+/* ===============================
+   ADMIN
+================================ */
+
+function openAdmin() {
+
+    if(!currentUser) {
+
+        showNotification(
+            "Please login before accessing admin features."
+        );
+
+        openLogin();
+
+        return;
+    }
+
+    document.getElementById("adminModal").style.display =
+        "flex";
+
+}
+
+
+function addEvent() {
+
+    const title =
+        document.getElementById("newEventTitle").value;
+
+    const category =
+        document.getElementById("newEventCategory").value;
+
+    const date =
+        document.getElementById("newEventDate").value;
+
+    const time =
+        document.getElementById("newEventTime").value;
+
+    const venue =
+        document.getElementById("newEventVenue").value;
+
+    const description =
+        document.getElementById("newEventDescription").value;
+
+    if(!title || !date || !time || !venue) {
+
+        showNotification(
+            "Please fill all event details."
+        );
+
+        return;
+    }
+
+    const newEvent = {
+
+        id: Date.now(),
+
+        title,
+
+        category,
+
+        date,
+
+        time,
+
+        venue,
+
+        description,
+
+        image:
+        "https://images.unsplash.com/photo-1505236858219-8359eb29e329"
+
+    };
+
+    events.push(newEvent);
+
+    localStorage.setItem(
+        "events",
+        JSON.stringify(events)
+    );
+
+    closeModal("adminModal");
+
+    renderEvents();
+
+    updateStats();
+
+    showNotification(
+        "New event added successfully!"
+    );
+
+}
+
+
+/* ===============================
+   COUNTDOWN
+================================ */
+
+function startCountdown(event) {
+
+    const element =
+        document.getElementById(
+            `countdown-${event.id}`
+        );
+
+    if(!element) return;
+
+    const eventDate =
+        new Date(
+            `${event.date}T${event.time}`
+        ).getTime();
+
+    function update() {
+
+        const now = new Date().getTime();
+
+        const distance =
+            eventDate - now;
+
+        if(distance <= 0) {
+
+            element.innerText =
+                "🎉 Event is happening now!";
+
+            return;
+        }
+
+        const days =
+            Math.floor(
+                distance /
+                (1000 * 60 * 60 * 24)
+            );
+
+        const hours =
+            Math.floor(
+                (distance %
+                (1000 * 60 * 60 * 24)) /
+                (1000 * 60 * 60)
+            );
+
+        const minutes =
+            Math.floor(
+                (distance %
+                (1000 * 60 * 60)) /
+                (1000 * 60)
+            );
+
+        element.innerText =
+            `⏳ ${days}d ${hours}h ${minutes}m remaining`;
+
+    }
+
+    update();
+
+    setInterval(update, 60000);
+
+}
+
+
+/* ===============================
+   CSV EXPORT
+================================ */
+
+function exportCSV() {
+
+    if(!currentUser) {
+
+        showNotification("Please login first.");
+
+        return;
+    }
+
+    const data =
+        registrations.filter(
+            r => r.userId === currentUser.id
+        );
+
+    if(data.length === 0) {
+
+        showNotification(
+            "No registration data to export."
+        );
+
+        return;
+    }
+
+    let csv =
+        "Event,Date,Name,Email,Phone\n";
+
+    data.forEach(r => {
+
+        csv +=
+            `"${r.eventName}",
+             "${r.date}",
+             "${r.userName}",
+             "${r.email}",
+             "${r.phone}"\n`;
+
+    });
+
+    const blob =
+        new Blob([csv], {
+            type: "text/csv"
+        });
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+        "my-event-registrations.csv";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+    showNotification(
+        "Registration data exported!"
+    );
+
+}
+
+
+/* ===============================
+   STATISTICS
+================================ */
+
+function updateStats() {
+
+    document.getElementById("eventCount")
+        .innerText = events.length;
+
+    document.getElementById("studentCount")
+        .innerText = users.length;
+
+    document.getElementById("registrationCount")
+        .innerText = registrations.length;
+
+}
+
+
+/* ===============================
+   DARK MODE
+================================ */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+if(localStorage.getItem("darkMode") === "true") {
+
+    document.body.classList.add("dark");
+
+}
+
+
+/* ===============================
+   MODALS
+================================ */
+
+function openLogin() {
+
+    document.getElementById("loginModal")
+        .style.display = "flex";
+
+}
+
+function openRegister() {
+
+    document.getElementById("registerModal")
+        .style.display = "flex";
+
+}
+
+function switchToRegister() {
+
+    closeModal("loginModal");
+
+    openRegister();
+
+}
+
+function closeModal(id) {
+
+    document.getElementById(id)
+        .style.display = "none";
+
+}
+
+
+/* ===============================
+   NOTIFICATION
+================================ */
+
+function showNotification(message) {
+
+    const notification =
+        document.getElementById("notification");
+
+    notification.innerText = message;
+
+    notification.style.display = "block";
+
+    setTimeout(() => {
+
+        notification.style.display = "none";
+
+    }, 3000);
+
+}
+
+
+/* ===============================
+   NAVIGATION
+================================ */
+
+function scrollToSection(id) {
+
+    const section =
+        document.getElementById(id);
+
+    if(section) {
+
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
